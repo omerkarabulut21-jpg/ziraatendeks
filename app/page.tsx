@@ -1,4 +1,5 @@
 import dynamicImport from "next/dynamic";
+import type { Metadata } from "next";
 import { Header } from "@/components/header";
 import { ProductCard } from "@/components/product-card";
 import { StatCard } from "@/components/stat-card";
@@ -6,6 +7,7 @@ import { isDemoMode, productService } from "@/lib/services/product-service";
 
 const SearchProducts = dynamicImport(() => import("@/components/search-products").then(module => module.SearchProducts), { loading: () => <div className="mt-5 h-64 animate-pulse rounded-2xl bg-stone-100" /> });
 export const dynamic = "force-dynamic";
+export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 export default async function Home() {
   const [overview, movers] = await Promise.all([productService.getOverview(), productService.getMovers()]);

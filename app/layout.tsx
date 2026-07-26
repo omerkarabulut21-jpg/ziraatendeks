@@ -8,7 +8,6 @@ const siteUrl = getSiteUrl();
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  alternates: { canonical: "/" },
   title: { default: "Hal Fiyatları | Güncel Sebze ve Meyve Fiyatları", template: `%s | ${siteName}` }, description: siteDescription,
   keywords: ["hal fiyatları", "güncel sebze fiyatları", "meyve fiyatları", "hal fiyat listesi", "ürün fiyatları", "domates fiyatı"], applicationName: siteName, manifest: "/manifest.webmanifest",
   icons: { icon: "/icon.svg", shortcut: "/icon.svg", apple: "/icon.svg" },
@@ -20,6 +19,6 @@ export const metadata: Metadata = {
 export const viewport: Viewport = { themeColor: "#14532d", colorScheme: "light" };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  const jsonLd = { "@context": "https://schema.org", "@graph": [{ "@type": "WebSite", "@id": `${siteUrl}/#website`, url: siteUrl, name: siteName, description: siteDescription, inLanguage: "tr-TR", potentialAction: { "@type": "SearchAction", target: { "@type": "EntryPoint", urlTemplate: getAbsoluteUrl("/api/search?q={search_term_string}") }, "query-input": "required name=search_term_string" } }, { "@type": "Organization", "@id": `${siteUrl}/#organization`, name: siteName, url: siteUrl, logo: getAbsoluteUrl("/icon.svg") }] };
+  const jsonLd = { "@context": "https://schema.org", "@graph": [{ "@type": "WebSite", "@id": `${siteUrl}/#website`, url: siteUrl, name: siteName, description: siteDescription, inLanguage: "tr-TR" }, { "@type": "Organization", "@id": `${siteUrl}/#organization`, name: siteName, url: siteUrl, logo: { "@type": "ImageObject", url: getAbsoluteUrl("/icon.svg") } }] };
   return <html lang="tr"><body>{children}<script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}/></body></html>;
 }
