@@ -64,7 +64,7 @@ npm run db:migrate -- --name initial_schema
 | İstanbul BB | Resmi hal sayfaları HTML; açık sabit veri API'si doğrulanamadı | `IBB` JSON veya HTML | `IBB_DATA_URL` gerçek kurum endpoint'i olmalıdır. |
 | Ankara BB | Tarih ve ürün filtresi olan resmi web arayüzü (HTML) | `ANKARA` HTML | Uygun tarih parametreli endpoint `ANKARA_DATA_URL` ile verilir. |
 | İzmir BB | Resmi hal-fiyatı sayfası HTML ve anonim JSON web-servisi dokümantasyonu | `IZMIR` JSON | Güncel OpenAPI URL'si `IZMIR_DATA_URL` olarak verilir. |
-| Bursa BB | Günlük ürün/birim/fiyat HTML tablosu | `BURSA` HTML | Varsayılan resmi URL ile çalışır. |
+| Bursa BB | Günlük ürün/birim/fiyat HTML tablosu | `BURSA` HTML | Varsayılan resmi tarihli URL ile çalışır. |
 | Antalya BB | Günlük liste süreci yayımlanmış; makine okunur açık endpoint doğrulanamadı | `BELEDIYE` JSON/HTML | Resmi endpoint verildiğinde aynı genel adaptörle eklenir. |
 
 CSV veya XML yayımlayan doğrulanmış bir resmi fiyat kaynağı bulunmadı; bu nedenle var olmayan bir URL veya veri biçimi için importer eklenmedi. `BELEDIYE` adaptörü JSON ve standart üç sütunlu HTML tabloları işler. Yeni bir kurum CSV/XML yayımlarsa, gerçek örnek belge ve URL ile ayrı bir provider eklenmelidir.
@@ -85,7 +85,7 @@ Liste ve istatistik uçları CDN önbellek başlıkları ile gelir. Canlı veri 
 
 ## Cron
 
-`vercel.json`, senkronizasyonu her gün 05:00 UTC’de çalıştıracak şekilde hazırlanmıştır. Vercel projesine `CRON_SECRET` ekleyin. Başka bir zamanlayıcı kullanıyorsanız aynı endpoint’e şu başlıkla istek gönderin:
+`vercel.json`, senkronizasyonu her gün 05:00 UTC’de (Türkiye saatiyle 08:00) çalıştıracak şekilde hazırlanmıştır. `PRICE_PROVIDERS` boş olsa bile resmi Bursa hali adaptörü varsayılan olarak çalışır. Vercel projesine `CRON_SECRET` ekleyin. Başka bir zamanlayıcı kullanıyorsanız aynı endpoint’e şu başlıkla istek gönderin:
 
 ```text
 Authorization: Bearer <CRON_SECRET>

@@ -9,6 +9,8 @@ function toProduct(record: { slug: string; name: string; category: string; unit:
 }
 
 export class PrismaProductRepository implements ProductRepository {
+  private readonly cityIds = new Map<string, string>();
+  private readonly productIds = new Map<string, string>();
   async findAll(): Promise<Product[]> {
     const records = await prisma.product.findMany({ include: { priceHistory: { include: { city: true }, orderBy: [{ recordedOn: "desc" }, { capturedAt: "desc" }], take: 2 } }, orderBy: { name: "asc" } });
     return records.filter(record => record.priceHistory.length > 0).map(toProduct);
@@ -19,11 +21,13 @@ export class PrismaProductRepository implements ProductRepository {
   }
   async upsertDailyPrice(record: NormalizedPrice, source: string): Promise<"created" | "updated"> {
     return prisma.$transaction(async tx => {
-      const city = await tx.city.upsert({ where: { slug: record.citySlug }, create: { name: record.cityName, slug: record.citySlug }, update: { name: record.cityName } });
       const slug = slugify(record.productName);
-      const product = await tx.product.upsert({ where: { slug }, create: { slug, name: record.productName, category: record.category, unit: record.unit }, update: { name: record.productName, category: record.category, unit: record.unit } });
-      const key = { productId_cityId_recordedOn_source: { productId: product.id, cityId: city.id, recordedOn: startOfDay(record.recordedOn), source } }; const existing = await tx.priceHistory.findUnique({ where: key });
-      await tx.priceHistory.upsert({ where: key, create: { productId: product.id, cityId: city.id, marketName: record.marketName, minimumPrice: record.minimumPrice, maximumPrice: record.maximumPrice, averagePrice: record.averagePrice, currency: record.currency, source, recordedOn: startOfDay(record.recordedOn) }, update: { marketName: record.marketName, minimumPrice: record.minimumPrice, maximumPrice: record.maximumPrice, averagePrice: record.averagePrice, currency: record.currency, source, capturedAt: new Date() } });
+      let cityId = this.cityIds.get(record.citySlug);
+      if (!cityId) { const city = await tx.city.upsert({ where: { slug: record.citySlug }, create: { name: record.cityName, slug: record.citySlug }, update: { name: record.cityName } }); cityId = city.id; this.cityIds.set(record.citySlug, cityId); }
+      let productId = this.productIds.get(slug);
+      if (!productId) { const product = await tx.product.upsert({ where: { slug }, create: { slug, name: record.productName, category: record.category, unit: record.unit }, update: { name: record.productName, category: record.category, unit: record.unit } }); productId = product.id; this.productIds.set(slug, productId); }
+      const key = { productId_cityId_recordedOn_source: { productId, cityId, recordedOn: startOfDay(record.recordedOn), source } }; const existing = await tx.priceHistory.findUnique({ where: key });
+      await tx.priceHistory.upsert({ where: key, create: { productId, cityId, marketName: record.marketName, minimumPrice: record.minimumPrice, maximumPrice: record.maximumPrice, averagePrice: record.averagePrice, currency: record.currency, source, recordedOn: startOfDay(record.recordedOn) }, update: { marketName: record.marketName, minimumPrice: record.minimumPrice, maximumPrice: record.maximumPrice, averagePrice: record.averagePrice, currency: record.currency, source, capturedAt: new Date() } });
       return existing ? "updated" : "created";
     });
   }
