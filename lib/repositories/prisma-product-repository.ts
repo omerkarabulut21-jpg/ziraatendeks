@@ -5,7 +5,7 @@ import type { ProductRepository } from "@/lib/repositories/product-repository";
 
 function toProduct(record: { slug: string; name: string; category: string; unit: string; priceHistory: { averagePrice: { toNumber(): number }; recordedOn: Date; capturedAt: Date; city: { name: string } }[] }): Product {
   const [current, previous] = record.priceHistory;
-  return { slug: record.slug, name: record.name, category: record.category, cityName: current.city.name, currentPrice: current.averagePrice.toNumber(), previousPrice: previous?.averagePrice.toNumber() ?? current.averagePrice.toNumber(), updatedAt: new Intl.DateTimeFormat("tr-TR", { dateStyle: "long", timeStyle: "short", timeZone: "Europe/Istanbul" }).format(current.capturedAt), imageLabel: "◌" };
+  return { slug: record.slug, name: record.name, category: record.category, cityName: current.city.name, currentPrice: current.averagePrice.toNumber(), previousPrice: previous?.averagePrice.toNumber() ?? current.averagePrice.toNumber(), updatedAt: current.capturedAt.toISOString(), imageLabel: "◌" };
 }
 
 export class PrismaProductRepository implements ProductRepository {
