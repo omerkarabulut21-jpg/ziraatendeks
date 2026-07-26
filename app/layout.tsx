@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import { getAbsoluteUrl, getSiteUrl } from "@/lib/site-url";
+import { Analytics } from '@vercel/analytics/next';
 
 const siteName = "Hal Fiyatları";
 const siteDescription = "Güncel hal fiyatlarını hızlı ve kolay şekilde takip edin. Sebze ve meyvelerde günlük fiyat değişimlerini inceleyin.";
@@ -20,5 +21,5 @@ export const viewport: Viewport = { themeColor: "#14532d", colorScheme: "light" 
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   const jsonLd = { "@context": "https://schema.org", "@graph": [{ "@type": "WebSite", "@id": `${siteUrl}/#website`, url: siteUrl, name: siteName, description: siteDescription, inLanguage: "tr-TR" }, { "@type": "Organization", "@id": `${siteUrl}/#organization`, name: siteName, url: siteUrl, logo: { "@type": "ImageObject", url: getAbsoluteUrl("/icon.svg") } }] };
-  return <html lang="tr"><body>{children}<script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}/></body></html>;
+  return <html lang="tr"><body>{children}<Analytics /><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}/></body></html>;
 }
