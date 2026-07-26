@@ -105,6 +105,12 @@ postgresql://neondb_owner:ENCODED_PASSWORD@ep-xxxx-pooler.region.aws.neon.tech/n
 
 Public API'lerde süreç içi IP bazlı rate limit, slug ve gün parametresi doğrulaması, standart hata gövdesi ve CDN önbellek başlıkları bulunur. Çok bölgeli veya yüksek trafikli Vercel dağıtımında, süreç içi limiter yerine Vercel KV/Upstash gibi paylaşımlı bir rate-limit deposu bağlanmalıdır.
 
+## SEO ve Google Search Console
+
+Next.js; `/robots.txt`, `/sitemap.xml`, web manifesti, canonical URL, Open Graph/Twitter kartları ve Schema.org `WebSite` + `Organization` verilerini otomatik üretir. Sitemap, ürün sayfalarını da saatlik yenileme ile içerir. Yönetim ve API yolları indekslenmez.
+
+Google Search Console doğrulaması için Vercel'e `GOOGLE_SITE_VERIFICATION` değişkenini ekleyin. Değer, Google'ın verdiği `<meta name="google-site-verification" content="...">` etiketindeki yalnızca `content` değeridir. Deployment'tan sonra Search Console'da domain özelliğini doğrulayın ve `https://halfiyatlari.com/sitemap.xml` adresini gönderin.
+
 ## Yönetim paneli
 
 `/admin` giriş gerektirmeyen operasyon panelidir. Sistem Durumu kartı PostgreSQL bağlantısını, veritabanı tipini, sağlayıcıyı, son başarılı senkronizasyonu, build zamanını ve sürümü gösterir. Senkronizasyon işlemi gerçek sağlayıcıdan kayıt alır; `products`, `price_history` ve `sync_logs` tablolarını günceller. Üretime açmadan önce erişimi kimlik doğrulama veya ağ seviyesi kısıtlama ile güvenceye alın.

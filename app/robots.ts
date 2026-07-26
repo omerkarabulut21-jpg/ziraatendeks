@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
+import { getAbsoluteUrl } from "@/lib/site-url";
 
 export default function robots(): MetadataRoute.Robots {
-  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://halfiyatlari.com";
-  return { rules: [{ userAgent: "*", allow: "/", disallow: ["/admin", "/api/admin"] }], sitemap: `${baseUrl}/sitemap.xml` };
+  return { rules: [{ userAgent: "*", allow: "/", disallow: ["/admin", "/api/"] }], sitemap: getAbsoluteUrl("/sitemap.xml") };
 }
