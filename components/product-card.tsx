@@ -1,0 +1,9 @@
+import Link from "next/link";
+import { changeOf, formatPrice, type Product } from "@/lib/domain/product";
+
+export function ProductCard({ product }: { product: Product }) {
+  const { difference, percentage } = changeOf(product); const up = difference > 0;
+  const tone = up ? "bg-brand-50 text-brand-700" : difference < 0 ? "bg-rose-50 text-rose-600" : "bg-stone-100 text-stone-600";
+  const textTone = up ? "text-brand-700" : difference < 0 ? "text-rose-600" : "text-stone-600";
+  return <Link href={`/urun/${product.slug}`} className="group rounded-2xl border border-stone-200 bg-white p-4 shadow-card transition hover:-translate-y-0.5 hover:border-brand-100 hover:shadow-md"><div className="flex items-start gap-3"><div className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-stone-50 text-2xl" aria-label={`${product.name} görsel alanı`}>{product.imageLabel}</div><div className="min-w-0 flex-1"><p className="text-xs font-medium text-stone-500">{product.category}</p><h3 className="truncate font-semibold text-stone-900 group-hover:text-brand-700">{product.name}</h3></div><span className={`rounded-lg px-2 py-1 text-xs font-bold ${tone}`}>{difference === 0 ? "— %0" : `${up ? "+" : ""}%${Math.abs(percentage).toFixed(2)}`}</span></div><div className="mt-5 flex items-end justify-between"><p className="text-xl font-bold tracking-tight">{formatPrice(product.currentPrice)}<span className="ml-1 text-xs font-medium text-stone-400">/ kg</span></p><p className="text-xs text-stone-400">Dün: {formatPrice(product.previousPrice)}</p></div><div className="mt-4 flex items-center justify-between border-t border-stone-100 pt-3 text-xs"><span className={`font-semibold ${textTone}`}>{difference > 0 ? "+" : ""}{formatPrice(difference)}</span><span className="text-stone-400">{product.updatedAt.split(", ")[1]}</span></div></Link>;
+}

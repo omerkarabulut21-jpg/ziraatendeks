@@ -1,0 +1,2 @@
+"use client";
+export default function Error({ reset }: { error: Error; reset: () => void }) { return <main className="grid min-h-[70vh] place-items-center px-4 text-center"><div><h1 className="text-2xl font-bold">Bir şeyler ters gitti</h1><p className="mt-2 text-stone-500">Verileri yüklerken beklenmeyen bir hata oluştu.</p><button type="button" onClick={reset} className="mt-6 rounded-xl bg-brand-600 px-4 py-3 font-semibold text-white">Tekrar dene</button></div></main>; }

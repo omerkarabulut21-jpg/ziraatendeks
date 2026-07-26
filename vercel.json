@@ -1,0 +1,6 @@
+{
+  "buildCommand": "npm run deploy:build",
+  "crons": [
+    { "path": "/api/cron/sync-prices", "schedule": "0 5 * * *" }
+  ]
+}

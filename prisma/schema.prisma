@@ -1,0 +1,84 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Product {
+  id        String   @id @default(cuid())
+  slug      String   @unique
+  name      String
+  category  String
+  unit      String   @default("kg")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  priceHistory PriceHistory[]
+
+  @@map("products")
+}
+
+model PriceHistory {
+  id        String   @id @default(cuid())
+  productId String
+  cityId    String
+  marketName String
+  minimumPrice Decimal @db.Decimal(10, 2)
+  maximumPrice Decimal @db.Decimal(10, 2)
+  averagePrice Decimal @db.Decimal(10, 2)
+  currency  String @default("TRY")
+  recordedOn DateTime @db.Date
+  source    String
+  capturedAt DateTime @default(now())
+  product   Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+  city      City     @relation(fields: [cityId], references: [id], onDelete: Cascade)
+
+  @@unique([productId, cityId, recordedOn, source])
+  @@index([productId, recordedOn])
+  @@index([cityId, recordedOn])
+  @@map("price_history")
+}
+
+model SyncLog {
+  id        String   @id @default(cuid())
+  provider  String
+  status    String
+  received  Int      @default(0)
+  created   Int      @default(0)
+  updated   Int      @default(0)
+  skipped   Int      @default(0)
+  errors    Int      @default(0)
+  durationMs Int     @default(0)
+  details   String?
+  startedAt DateTime @default(now())
+  finishedAt DateTime?
+
+  @@index([startedAt])
+  @@map("sync_logs")
+}
+
+model ProviderHealth {
+  id              String   @id @default(cuid())
+  provider        String   @unique
+  lastStatus      String
+  successRate     Decimal  @db.Decimal(5, 2)
+  averageLatencyMs Int     @default(0)
+  missingRecords  Int      @default(0)
+  errorCount      Int      @default(0)
+  lastCheckedAt   DateTime @default(now())
+  lastError       String?
+
+  @@map("provider_health")
+}
+
+model City {
+  id        String    @id @default(cuid())
+  name      String    @unique
+  slug      String    @unique
+  createdAt DateTime  @default(now())
+  priceHistory PriceHistory[]
+
+  @@map("cities")
+}

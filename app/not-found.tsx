@@ -1,0 +1,2 @@
+import Link from "next/link";
+export default function NotFound() { return <main className="grid min-h-screen place-items-center px-4 text-center"><div><p className="text-6xl">🌱</p><h1 className="mt-5 text-2xl font-bold">Ürün bulunamadı</h1><p className="mt-2 text-stone-500">Aradığınız ürün henüz listemizde yer almıyor.</p><Link href="/" className="mt-6 inline-block rounded-xl bg-brand-600 px-4 py-3 font-semibold text-white">Ana sayfaya dön</Link></div></main>; }

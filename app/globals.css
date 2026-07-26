@@ -1,0 +1,8 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { background: #f8faf9; color: #17241c; }
+::selection { background: #b7efca; color: #0b3821; }
