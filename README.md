@@ -91,6 +91,8 @@ Liste ve istatistik uçları CDN önbellek başlıkları ile gelir. Canlı veri 
 Authorization: Bearer <CRON_SECRET>
 ```
 
+İlk veri yüklemesini veya teşhisi yerelde aynı üretim senkronizasyon akışıyla çalıştırmak için `npm run sync:now` kullanın. Komut, `.env` içindeki bağlantı ve sağlayıcı yapılandırmasını kullanır.
+
 Cron endpoint'i başarısız senkronizasyonu iki kez daha kısa artan beklemelerle dener. Kalıcı hatada `502` döndürür; Vercel çalışma kaydından izlenebilir.
 
 ## Vercel / Neon yayın akışı
