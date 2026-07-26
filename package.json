@@ -5,7 +5,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "deploy:build": "prisma migrate deploy && next build",
+    "deploy:build": "node scripts/validate-database-url.mjs && prisma generate && prisma migrate deploy && next build",
     "start": "next start",
     "lint": "eslint . --max-warnings=0",
     "db:generate": "prisma generate",

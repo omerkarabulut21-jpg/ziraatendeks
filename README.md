@@ -44,6 +44,7 @@ npm run db:migrate -- --name initial_schema
 | --- | --- |
 | `npm run dev` | Geliştirme sunucusu |
 | `npm run build` | Üretim derlemesi ve TypeScript kontrolü |
+| `npm run deploy:build` | DATABASE_URL doğrulaması, Prisma client üretimi, production migration'ları ve üretim derlemesi |
 | `npm run start` | Derlenmiş uygulamayı çalıştırır |
 | `npm run lint` | ESLint denetimi |
 | `npm run db:generate` | Prisma Client üretir |
@@ -94,7 +95,13 @@ Cron endpoint'i başarısız senkronizasyonu iki kez daha kısa artan beklemeler
 
 ## Vercel / Neon yayın akışı
 
-Vercel Production ortamına en az `DATABASE_URL`, `PRICE_PROVIDERS`, ilgili sağlayıcı URL/anahtarları ve `CRON_SECRET` eklenmelidir. `vercel.json` yayın derlemesinde `prisma migrate deploy && next build` çalıştırır; böylece migration'lar uygulama yayımlanmadan önce uygulanır. Neon için Vercel bölgesine yakın pooled bağlantı URL'si ve `sslmode=require` kullanın.
+Vercel Production ortamına en az `DATABASE_URL`, `PRICE_PROVIDERS`, ilgili sağlayıcı URL/anahtarları ve `CRON_SECRET` eklenmelidir. `vercel.json` yayın derlemesinde `npm run deploy:build` çalıştırır; bu komut URL biçimini kontrol eder, Prisma client'ı üretir, migration'ları uygular ve uygulamayı derler.
+
+Neon için Vercel bölgesine yakın pooled bağlantı URL'si ve `sslmode=require` kullanın. Vercel'deki `DATABASE_URL` değerini **tırnak işaretleri olmadan** girin; değer tek satır olmalı, başında/sonunda boşluk bulunmamalıdır. Parolada `@`, `:`, `/`, `?`, `#`, `%` veya boşluk varsa Neon'un verdiği URL'yi değiştirmeden kullanın ya da bu karakterleri URL-kodlayın (ör. `@` → `%40`). Örnek Vercel değeri:
+
+```text
+postgresql://neondb_owner:ENCODED_PASSWORD@ep-xxxx-pooler.region.aws.neon.tech/neondb?sslmode=require&channel_binding=require
+```
 
 Public API'lerde süreç içi IP bazlı rate limit, slug ve gün parametresi doğrulaması, standart hata gövdesi ve CDN önbellek başlıkları bulunur. Çok bölgeli veya yüksek trafikli Vercel dağıtımında, süreç içi limiter yerine Vercel KV/Upstash gibi paylaşımlı bir rate-limit deposu bağlanmalıdır.
 
